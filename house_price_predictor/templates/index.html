@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predição de Preço de Casas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .resultado {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px solid #007bff;
+            border-radius: 4px;
+            background-color: #e9f7ff;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Predição de Preço de Casas</h1>
+        <form method="POST" action="/">
+            <label for="square_footage">Área (Square Footage):</label>
+            <input type="number" id="square_footage" name="square_footage" required value="2500">
+
+            <label for="num_bedrooms">Nº de Quartos (Num Bedrooms):</label>
+            <input type="number" id="num_bedrooms" name="num_bedrooms" required value="3" min="1" max="5">
+
+            <label for="num_bathrooms">Nº de Banheiros (Num Bathrooms):</label>
+            <input type="number" id="num_bathrooms" name="num_bathrooms" required value="2" min="1" max="3">
+
+            <label for="year_built">Ano de Construção (Year Built):</label>
+            <input type="number" id="year_built" name="year_built" required value="2000" min="1950" max="2022">
+
+            <label for="lot_size">Tamanho do Lote (Lot Size - Acres):</label>
+            <input type="number" id="lot_size" name="lot_size" required value="2.5" step="0.01" min="0.51" max="4.99">
+
+            <label for="garage_size">Tamanho da Garagem (Garage Size - Carros):</label>
+            <input type="number" id="garage_size" name="garage_size" required value="1" min="0" max="2">
+
+            <label for="neighborhood_quality">Qualidade da Vizinhança (1-10):</label>
+            <input type="number" id="neighborhood_quality" name="neighborhood_quality" required value="7" min="1" max="10">
+
+            <button type="submit">Prever Preço</button>
+        </form>
+
+        {% if previsao %}
+            <div class="resultado">
+                Previsão de Preço: {{ previsao }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
